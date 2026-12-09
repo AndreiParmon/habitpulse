@@ -1,0 +1,15 @@
+<article id="habit-{{ habit.id }}" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <strong>{{ habit.title }}</strong>
+        {% if habit.description %}<br><small>{{ habit.description }}</small>{% endif %}
+        <br><small>Серия: 🔥 {{ habit.current_streak }} дн. (рекорд: {{ habit.best_streak }})</small>
+    </div>
+    <button
+        hx-post="{% url 'habits:toggle' habit.id %}"
+        hx-target="#habit-{{ habit.id }}"
+        hx-swap="outerHTML"
+        class="{% if is_completed %}primary{% else %}outline{% endif %}"
+    >
+        {% if is_completed %}Выполнено ✓{% else %}Отметить{% endif %}
+    </button>
+</article>

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Челленджи — HabitPulse{% endblock %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2>Челленджи</h2>
+    <a href="{% url 'challenges:join' %}" role="button" class="outline">Вступить по коду</a>
+</div>
+
+<h3>Мои участия</h3>
+{% for p in participations %}
+    <article>
+        <a href="{% url 'challenges:detail' p.challenge.id %}"><strong>{{ p.challenge.title }}</strong></a>
+        — Очки: {{ p.score }} | Код: <code>{{ p.challenge.invite_code }}</code>
+    </article>
+{% empty %}
+    <p>Вы пока не участвуете ни в одном челлендже.</p>
+{% endfor %}
+
+<details>
+    <summary role="button">+ Создать новый челлендж</summary>
+    <form method="post" style="margin-top: 1rem;">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Создать</button>
+    </form>
+</details>
+{% endblock %}

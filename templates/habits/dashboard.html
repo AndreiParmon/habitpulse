@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Мои привычки — HabitPulse{% endblock %}
+{% block content %}
+<h2>Привычки на сегодня ({{ today }})</h2>
+
+<section>
+    {% for habit in habits %}
+    {% if habit.id in completed_ids %}
+        {% include "habits/_habit_card.html" with is_completed=True %}
+    {% else %}
+        {% include "habits/_habit_card.html" with is_completed=False %}
+    {% endif %}
+    {% empty %}
+    <p>У вас пока нет активных привычек. Добавьте первую ниже!</p>
+    {% endfor %}
+</section>
+
+<details>
+    <summary role="button" class="secondary">+ Добавить новую привычку</summary>
+    <form method="post" style="margin-top: 1rem;">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Создать привычку</button>
+    </form>
+</details>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ challenge.title }} — HabitPulse{% endblock %}
+{% block content %}
+<h2>{{ challenge.title }}</h2>
+<p>{{ challenge.description }}</p>
+<p>Период: {{ challenge.start_date }} — {{ challenge.end_date }} | Код приглашения: <code>{{ challenge.invite_code }}</code></p>
+
+<h3>Таблица лидеров</h3>
+<table>
+    <thead>
+        <tr><th>#</th><th>Участник</th><th>Привычка</th><th>Очки</th></tr>
+    </thead>
+    <tbody>
+        {% for item in leaderboard %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ item.user.username }}</td>
+            <td>{{ item.habit.title|default:"Не привязана" }}</td>
+            <td><strong>{{ item.score }}</strong></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
