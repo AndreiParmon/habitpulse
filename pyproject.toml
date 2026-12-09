@@ -1,0 +1,11 @@
+[tool.ruff]
+line-length = 100
+exclude = [
+    ".venv",
+    "**/migrations/**",
+]
+
+[tool.ruff.lint]
+ignore = [
+    "RUF012", # Django использует изменяемые списки в class Meta и Admin
+]
