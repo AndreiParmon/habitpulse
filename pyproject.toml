@@ -9,3 +9,8 @@ exclude = [
 ignore = [
     "RUF012", # Django использует изменяемые списки в class Meta и Admin
 ]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+addopts = "-v --tb=short"
