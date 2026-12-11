@@ -3,33 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1095c1">
     <title>{% block title %}HabitPulse{% endblock %}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>
+        button,
+        .button,
+        [role="button"],
+        input[type="submit"],
+        input[type="checkbox"] {
+            min-height: 44px;
+            touch-action: manipulation;
+        }
+
+        input,
+        select,
+        textarea {
+            font-size: 16px;
+        }
+
+        html,
+        body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        .habits-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .habits-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+        }
+
+        main.container {
+            padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+        }
+    </style>
     <script src="https://unpkg.com/htmx.org@2.0.4"></script>
 </head>
 <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
-    <nav class="container">
-        <ul>
-            <li><strong>HabitPulse</strong></li>
-        </ul>
-        <ul>
-            {% if user.is_authenticated %}
-                <li><a href="{% url 'habits:dashboard' %}">Мои привычки</a></li>
-                <li><a href="{% url 'challenges:list' %}">Челленджи</a></li>
-                <li>
-                    <form method="post" action="{% url 'logout' %}" style="margin: 0;">
-                        {% csrf_token %}
-                        <button type="submit" class="outline secondary">Выйти ({{ user.username }})</button>
-                    </form>
-                </li>
-            {% else %}
-                <li><a href="{% url 'login' %}">Вход</a></li>
-                <li><a href="{% url 'users:register' %}">Регистрация</a></li>
-            {% endif %}
-        </ul>
-    </nav>
-    <main class="container">
-        {% block content %}{% endblock %}
-    </main>
+<nav class="container">
+    <ul>
+        <li><strong>HabitPulse</strong></li>
+    </ul>
+    <ul>
+        {% if user.is_authenticated %}
+            <li><a href="{% url 'habits:dashboard' %}">Мои привычки</a></li>
+            <li><a href="{% url 'challenges:list' %}">Челленджи</a></li>
+            <li>
+                <form method="post" action="{% url 'logout' %}" style="margin: 0;">
+                    {% csrf_token %}
+                    <button type="submit" class="outline secondary">Выйти ({{ user.username }})</button>
+                </form>
+            </li>
+        {% else %}
+            <li><a href="{% url 'login' %}">Вход</a></li>
+            <li><a href="{% url 'users:register' %}">Регистрация</a></li>
+        {% endif %}
+    </ul>
+</nav>
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
 </body>
 </html>
