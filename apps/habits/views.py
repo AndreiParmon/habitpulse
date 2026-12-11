@@ -49,3 +49,11 @@ def toggle_habit_view(request, habit_id: int):
         "habits/_habit_card.html",
         {"habit": habit, "is_completed": completed},
     )
+
+
+@login_required
+@require_POST
+def delete_habit_view(request, pk: int):
+    habit = get_object_or_404(Habit, pk=pk, user=request.user)
+    habit.delete()
+    return redirect("habits:dashboard")

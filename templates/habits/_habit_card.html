@@ -1,15 +1,28 @@
-<article id="habit-{{ habit.id }}" style="display: flex; justify-content: space-between; align-items: center;">
+<article id="habit-{{ habit.id }}" style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
     <div>
         <strong>{{ habit.title }}</strong>
         {% if habit.description %}<br><small>{{ habit.description }}</small>{% endif %}
         <br><small>Серия: 🔥 {{ habit.current_streak }} дн. (рекорд: {{ habit.best_streak }})</small>
     </div>
-    <button
-        hx-post="{% url 'habits:toggle' habit.id %}"
-        hx-target="#habit-{{ habit.id }}"
-        hx-swap="outerHTML"
-        class="{% if is_completed %}primary{% else %}outline{% endif %}"
-    >
-        {% if is_completed %}Выполнено ✓{% else %}Отметить{% endif %}
-    </button>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+        <button
+            hx-post="{% url 'habits:toggle' habit.id %}"
+            hx-target="#habit-{{ habit.id }}"
+            hx-swap="outerHTML"
+            class="{% if is_completed %}primary{% else %}outline{% endif %}"
+            style="min-height: 44px; margin: 0;"
+        >
+            {% if is_completed %}Выполнено ✓{% else %}Отметить{% endif %}
+        </button>
+
+        <form method="post"
+              action="{% url 'habits:habit_delete' habit.pk %}"
+              onsubmit="return confirm('Удалить привычку «{{ habit.title|escapejs }}»?');"
+              style="margin: 0;">
+            {% csrf_token %}
+            <button type="submit" class="secondary outline" style="min-height: 44px; margin: 0;">
+                Удалить
+            </button>
+        </form>
+    </div>
 </article>

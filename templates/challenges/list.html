@@ -1,27 +1,65 @@
 {% extends "base.html" %}
 {% block title %}Челленджи — HabitPulse{% endblock %}
 {% block content %}
-<div style="display: flex; justify-content: space-between; align-items: center;">
-    <h2>Челленджи</h2>
-    <a href="{% url 'challenges:join' %}" role="button" class="outline">Вступить по коду</a>
-</div>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <h2>Челленджи</h2>
+        <a href="{% url 'challenges:join' %}" role="button" class="outline">Вступить по коду</a>
+    </div>
 
-<h3>Мои участия</h3>
-{% for p in participations %}
-    <article>
-        <a href="{% url 'challenges:detail' p.challenge.id %}"><strong>{{ p.challenge.title }}</strong></a>
-        — Очки: {{ p.score }} | Код: <code>{{ p.challenge.invite_code }}</code>
-    </article>
-{% empty %}
-    <p>Вы пока не участвуете ни в одном челлендже.</p>
-{% endfor %}
+    <h3>Созданные мной</h3>
+    {% for challenge in created_challenges %}
+        <article>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                <div>
+                    <a href="{% url 'challenges:detail' challenge.id %}"><strong>{{ challenge.title }}</strong></a>
+                    — Код: <code>{{ challenge.invite_code }}</code>
+                </div>
 
-<details>
-    <summary role="button">+ Создать новый челлендж</summary>
-    <form method="post" style="margin-top: 1rem;">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Создать</button>
-    </form>
-</details>
+                <form method="post"
+                      action="{% url 'challenges:delete' challenge.id %}"
+                      onsubmit="return confirm('Удалить челлендж «{{ challenge.title|escapejs }}»?');"
+                      style="margin: 0;">
+                    {% csrf_token %}
+                    <button type="submit" class="secondary outline" style="min-height: 44px; margin: 0;">
+                        Удалить
+                    </button>
+                </form>
+            </div>
+        </article>
+    {% empty %}
+        <p>Вы пока не создали ни одного челленджа.</p>
+    {% endfor %}
+
+    <h3>Мои участия</h3>
+    {% for p in participations %}
+        <article>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                <div>
+                    <a href="{% url 'challenges:detail' p.challenge.id %}"><strong>{{ p.challenge.title }}</strong></a>
+                    — Очки: {{ p.score }} | Код: <code>{{ p.challenge.invite_code }}</code>
+                </div>
+
+                <form method="post"
+                      action="{% url 'challenges:leave' p.pk %}"
+                      onsubmit="return confirm('Выйти из челленджа «{{ p.challenge.title|escapejs }}»?');"
+                      style="margin: 0;">
+                    {% csrf_token %}
+                    <button type="submit" class="secondary outline" style="min-height: 44px; margin: 0;">
+                        Выйти
+                    </button>
+                </form>
+            </div>
+        </article>
+    {% empty %}
+        <p>Вы пока не участвуете ни в одном челлендже.</p>
+    {% endfor %}
+
+    <details>
+        <summary role="button">+ Создать новый челлендж</summary>
+        <form method="post" style="margin-top: 1rem;">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Создать</button>
+        </form>
+    </details>
 {% endblock %}
