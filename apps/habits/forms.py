@@ -6,7 +6,7 @@ from .models import Habit
 class HabitForm(forms.ModelForm):
     class Meta:
         model = Habit
-        fields = ["title", "description", "frequency", "is_active"]
+        fields = ["title", "description", "frequency"]
         widgets = {
             "title": forms.TextInput(attrs={
                 "placeholder": "Например, выпить стакан воды",
