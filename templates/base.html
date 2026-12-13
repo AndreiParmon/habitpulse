@@ -22,6 +22,7 @@
         input[type="submit"],
         input[type="checkbox"] {
             min-height: 44px;
+            font-weight: 600;
             touch-action: manipulation;
         }
 
@@ -54,38 +55,54 @@
             padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
         }
 
+        nav.container > ul:last-child a,
+        nav.container > ul:last-child button {
+            font-weight: 700;
+        }
+
         @media (max-width: 576px) {
             nav.container {
-                flex-direction: row;
-                flex-wrap: nowrap;
-                align-items: center;
-                justify-content: space-between;
-                gap: 0.4rem;
-                padding-top: 0.35rem;
-                padding-bottom: 0.35rem;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.65rem;
+                padding-top: 0.65rem;
+                padding-bottom: 0.65rem;
             }
 
-            nav.container ul {
-                flex-wrap: nowrap;
+            nav.container > ul:first-child {
+                margin: 0;
+                justify-content: flex-start;
+            }
+
+            nav.container > ul:first-child a {
+                font-size: 1.45rem;
+                line-height: 1.2;
+                padding: 0.25rem 0;
+            }
+
+            nav.container > ul:last-child {
+                display: flex;
                 align-items: center;
-                gap: 0.75rem;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                gap: 0.3rem;
                 margin: 0;
             }
 
-            nav.container a {
-                font-size: 0.85rem;
-                padding: 0.25rem 0;
+            nav.container > ul:last-child a {
+                font-size: 1rem;
+                font-weight: 700;
+                padding: 0.45rem 0.2rem;
                 white-space: nowrap;
             }
 
-            nav.container button {
-                font-size: 0.78rem;
-                line-height: 1.1;
-                padding: 0.22rem 0.4rem;
-                min-height: 30px;
-                white-space: normal;
-                text-align: center;
-                max-width: 92px;
+            nav.container > ul:last-child button {
+                font-size: 0.9rem;
+                font-weight: 700;
+                line-height: 1.2;
+                padding: 0.5rem 0.65rem;
+                min-height: 44px;
+                white-space: nowrap;
             }
         }
     </style>
@@ -103,9 +120,7 @@
             <li>
                 <form method="post" action="{% url 'logout' %}" style="margin: 0;">
                     {% csrf_token %}
-                    <button type="submit" class="outline secondary">
-                        Выйти <span>({{ user.username }})</span>
-                    </button>
+                    <button type="submit" class="outline secondary">Выйти ({{ user.username }})</button>
                 </form>
             </li>
         {% else %}
