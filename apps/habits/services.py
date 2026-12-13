@@ -10,11 +10,9 @@ from .models import Habit, HabitLog
 
 def calculate_streaks(habit: Habit, today: date) -> tuple[int, int]:
     """Пересчитывает текущую и лучшую серию непрерывных дней для привычки."""
-    dates = list(
-        habit.logs.order_by("-date").values_list("date", flat=True)
-    )
+    dates = list(habit.logs.order_by("-date").values_list("date", flat=True))
     if not dates:
-        return 0, habit.best_streak
+        return 0, 0
 
     # Текущая серия актуальна, если отметка есть за сегодня или вчера
     current_streak = 0
@@ -27,7 +25,17 @@ def calculate_streaks(habit: Habit, today: date) -> tuple[int, int]:
             else:
                 break
 
-    best_streak = max(habit.best_streak, current_streak)
+    # Лучшая серия за всю историю по оставшимся датам (dates отсортированы по убыванию)
+    best_streak = 0
+    run_streak = 1
+    for i in range(1, len(dates)):
+        if dates[i - 1] - dates[i] == timedelta(days=1):
+            run_streak += 1
+        else:
+            best_streak = max(best_streak, run_streak)
+            run_streak = 1
+    best_streak = max(best_streak, run_streak, current_streak)
+
     return current_streak, best_streak
 
 
