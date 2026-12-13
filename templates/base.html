@@ -53,22 +53,50 @@
         main.container {
             padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
         }
+
+        @media (max-width: 576px) {
+            nav.container {
+                flex-wrap: wrap;
+                gap: 0.25rem 0.5rem;
+                padding-top: 0.5rem;
+                padding-bottom: 0.5rem;
+            }
+
+            nav.container ul {
+                gap: 0.35rem;
+                flex-wrap: wrap;
+            }
+
+            nav.container a,
+            nav.container button {
+                font-size: 0.85rem;
+                padding: 0.35rem 0.55rem;
+                min-height: 36px;
+                white-space: nowrap;
+            }
+
+            .nav-username {
+                display: none;
+            }
+        }
     </style>
     <script src="https://unpkg.com/htmx.org@2.0.4"></script>
 </head>
 <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
 <nav class="container">
     <ul>
-        <li><strong>HabitPulse</strong></li>
+        <li><a href="{% url 'habits:dashboard' %}" class="contrast"><strong>HabitPulse</strong></a></li>
     </ul>
     <ul>
         {% if user.is_authenticated %}
-            <li><a href="{% url 'habits:dashboard' %}">Мои привычки</a></li>
+            <li><a href="{% url 'habits:dashboard' %}">Привычки</a></li>
             <li><a href="{% url 'challenges:list' %}">Челленджи</a></li>
             <li>
                 <form method="post" action="{% url 'logout' %}" style="margin: 0;">
                     {% csrf_token %}
-                    <button type="submit" class="outline secondary">Выйти ({{ user.username }})</button>
+                    <button type="submit" class="outline secondary">
+                        Выйти <span class="nav-username">({{ user.username }})</span>
+                    </button>
                 </form>
             </li>
         {% else %}
