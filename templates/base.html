@@ -79,6 +79,39 @@
                 display: none;
             }
         }
+
+        @media (max-width: 576px) {
+            nav.container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.35rem;
+                padding-top: 0.5rem;
+                padding-bottom: 0.5rem;
+            }
+
+            nav.container ul {
+                justify-content: space-between;
+                flex-wrap: nowrap;
+                gap: 0.4rem;
+                margin: 0;
+            }
+
+            nav.container a,
+            nav.container button {
+                font-size: 0.85rem;
+                padding: 0.35rem 0.5rem;
+                min-height: 36px;
+                white-space: nowrap;
+            }
+
+            .nav-username {
+                display: inline-block;
+                max-width: 90px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                vertical-align: bottom;
+            }
+        }
     </style>
     <script src="https://unpkg.com/htmx.org@2.0.4"></script>
 </head>
@@ -95,7 +128,7 @@
                 <form method="post" action="{% url 'logout' %}" style="margin: 0;">
                     {% csrf_token %}
                     <button type="submit" class="outline secondary">
-                        Выйти <span class="nav-username">({{ user.username }})</span>
+                        Выйти (<span class="nav-username">{{ user.username }}</span>)
                     </button>
                 </form>
             </li>
